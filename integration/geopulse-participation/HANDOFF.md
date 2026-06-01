@@ -3,7 +3,7 @@
 **From:** vcite session, 2026-06-01. **Owner:** Chris Graziul / IDEP. **VCITE is IDEP property.**
 **Read order:** this file → `DESIGN.md` (v2) → `review/teacher-student-summary.md` → `research/A1..A6`.
 
-> **NEXT SESSION START HERE → [§ "Next session — continue here: CDSO-governed staged opening + per-decision-type method pluralism"](#next-session--continue-here-cdso-governed-staged-opening--per-decision-type-method-pluralism) (end of file).** Owner decision this session: Option A ships the validation layer on **informational / non-police** content; opening to police content is a **separate, CDSO-controlled, staged ladder** (CDSOs decide whether/pace/rules/federated scope); decision-method is **plural by decision TYPE** (DUA vs opening-content vs operating-rules). The decision-type×method matrix + the ladder are **NET-NEW, desired-but-UNBUILT** design to author next.
+> **NEXT SESSION START HERE → [§ "Next session — continue here: CDSO-governed staged opening + per-decision-type method pluralism"](#next-session--continue-here-cdso-governed-staged-opening--per-decision-type-method-pluralism) (end of file).** Owner decision this session: Option A ships the validation layer on **informational / non-police** content; opening to police content is a **separate, CDSO-controlled, staged ladder** (CDSOs decide whether/pace/rules/federated scope); decision-method is **plural by decision TYPE** (DUA vs opening-content vs operating-rules). The decision-type×method matrix + the ladder are **NET-NEW, desired-but-UNBUILT** design — **now AUTHORED as design this session** (still unbuilt) into `WRITE-LAYER-OPTIONS.md` §§9–12 + `DESIGN.md` §8 (see the ✅ EXECUTED banner below).
 
 ## What this is (lead framing)
 This specifies **GeoPulse's own anticipated VCITE "Phase 3"** (`docs/design/VCITE_APCG_INTEGRATION.md` §4.3:
@@ -98,6 +98,14 @@ gates.
 ---
 
 ## Next session — continue here: CDSO-governed staged opening + per-decision-type method pluralism
+
+> **✅ EXECUTED (2026-06-01, later session).** The decision-set in §§1–8 below was authored into the deliverables:
+> - **`WRITE-LAYER-OPTIONS.md` §§9–12** — A-as-posture + the CDSO-controlled staged-opening ladder (with the three per-rung gates: DARK-until-threshold · placebo-null BLOCKING · IRB wall; police-rung escalation to DUA-grade veto-protective method); the **decision-type × method-family matrix** (authored design, generalizing the shipped threshold-matrix); Zooko/petnames identity lead; programme limits; consolidated honesty caps. §§1–8 reframed in place (B/C → rung mechanisms; quadrilemma → rung-tradeoff frame).
+> - **`DESIGN.md` §8** — reframe callout (8.1–8.5 = the police-content rung's conditions); **§9/§10 `captured_by` corrected to FIXED** (commit `40cd791`).
+> - **Sources verified** (`review/_source-verification-2026-06-01.md`): **Roberts → T2/HIGH**; **Wikipedia graduated-trust → T3/MODERATE-HIGH**; **Buterin trilemma → T3/MODERATE-HIGH** (prior "folk-framing/no-primary" overturned). The three honesty FLAGS are carried verbatim-faithful and **not softened**.
+> - **Spec-safety preserved**: no spec/schema/impl/tools changes this session (enrichment-only; hash FROZEN; revisions mint new objects); the corrected **G1–G7** yardstick (§1) is untouched.
+>
+> **What remains = OWNER DECISIONS only** (see "Owner decisions outstanding" above): operator-in-threat-boundary confirm; the **exploratory** Invisible Institute + South Side **joint** partner approach (Phase-0 recruiter, NOT a funded MOU); §3 Sybil-fix choice; depth carry-over on revision; calibration knobs; **branch → PR** (decided: keep iterating, open PR at session end). The §§1–8 synthesis below remains the authoritative record it was authored from.
 
 *Synthesized 2026-06-01 from two research lanes: `review/_orientation-distributed-democracy-cdso.md` (DD) and `review/_tradeoff-and-method-literature.md` (LIT). Owner-set decision this session. Honesty caps below are load-bearing — do not soften them.*
 

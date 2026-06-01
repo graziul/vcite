@@ -245,6 +245,23 @@ structurally impossible, which reduces but does not eliminate it. (All of §7 is
 These replace v1's "launch-gate + fallback" framing: the write layer **does not ship** until **every**
 condition holds; until then, **Half 1 (read-only) is the product.**
 
+> **Reframe (later session — operationalized in [`WRITE-LAYER-OPTIONS.md`](WRITE-LAYER-OPTIONS.md) §§9–12).**
+> Read 8.1–8.5 below as the gate conditions for a **police-content rung** specifically, not for the
+> participatory layer as a whole. **Option A is now a standing POSTURE:** the *validation* layer ships on
+> **informational / non-police** content with no kill-test gate (its threat model names no
+> officer/incident/community member, so G1/G2's launch-blocking force is absent). **Opening police content is
+> a separate, CDSO-controlled, STAGED LADDER** — CDSOs (GeoPulse's shipped governance unit) decide *whether to
+> climb at all* (including never), the *pace/sequence*, the *operating rules once open*, and the
+> *per-CDSO/federated scope*. **Decision-method is plural by decision TYPE** (a police-content rung's *opening
+> decision* escalates to the **DUA-grade veto-protective** method); **method-selection-per-type is itself a
+> CDSO choice.** Every rung bakes in three hard gates — **DARK-until-threshold** (board threshold + ≥1
+> consenting CDSO), **placebo-null BLOCKING** (referent-backed signal), and the **IRB wall** before any
+> real-human report-back. **B (operator-blind) and C (funded partner) are recast as the rung's mechanisms**,
+> and the B↔C content-readability conflict lives at this rung. **Honesty cap (`WRITE-LAYER-OPTIONS.md` §9
+> FLAG 1):** the ladder + method-pluralism are **NET-NEW, desired-but-UNBUILT** — the shipped CDSO is a single
+> prescriptive board+veto and the distributed-democracy procedure is a STUB on an unfrozen basis; neither
+> already provides this.
+
 - **8.1 — No operator-held relink map (architecture (b)).** (KS-2.) For policing data, ship no pseudonymous
   write path while the operator can read the pseudonym↔key map. Board consent is *not* a sufficient mitigation
   (a subpoena/bankruptcy bypasses it — 23andMe, web-confirmed). The required digital-rights attorney sign-off
@@ -287,7 +304,7 @@ on credential-gated submissions.
 | **R — read-only production (Half 1, the Phase-1 plan)** | React: extend shipped `VCiteEvidence`/`VCiteVerificationBadge` + new `VCiteValidationBadge` (editorial/AI-derived status); overlay; selection→target (read-side); individual-data-rights | GeoPulse screenshot + WCAG gates |
 | **K — concierge kill-test** | §8.3 Wizard-of-Oz window, no write path | pre-registered; **null → stop here** |
 | T1–T3 — write path (Half 2) | selection→target write client; APCG-read→enrichment **publisher**; signed contributions + per-passage pseudonym (architecture **(b)**) | **contingent on K-pass AND §8.1–8.5** |
-| T4 — drift→re-anchor + staleness cron (+ ambiguity guard §5) | — | **`captured_by` schema patch is a BLOCKING prerequisite** (tool-minted objects emit `captured_by:"tool"`, which fails the current schema — §10) |
+| T4 — drift→re-anchor + staleness cron (+ ambiguity guard §5) | — | **`captured_by` schema fix LANDED (2026-06-01, commit `40cd791`)** — tool-minted objects emit `captured_by:"tool"`, now valid (`schema:35`); no longer a blocker (§10) |
 | T5 — reputation scaling modulates within-tier weight | — | — |
 
 **Prototype acceptance:** renders from a snapshot (no service); GeoPulse tokens; drawer keyboard/ARIA +
@@ -303,12 +320,14 @@ untouched). The prototype's write-layer UI is shown as **illustrative/mock**, cl
 2. **Will Half 2 ever be pursued on policing data, or is read-only the permanent posture?** The honest base
    rate is ≈65–75% it does not ship near-term. *Owner strategic call.*
 3. **Sybil fix choice (§3)** + depth carry-over on accepted revision + calibration knobs. *Community board.*
-4. **`captured_by` schema bug — BLOCKING for T2/T4 (KS-8).** `schema/vcite.schema.json:35` enum is
-   `["author","model"]`; SPEC §4.1 (FROZEN) + `models.py` + `vcite.ts:25` mandate `author|tool|model`. A
-   `captured_by:"tool"` object (the publisher/re-anchor cron's honest provenance) **fails schema validation
-   today** while passing Python/React. **Patch the schema to match the frozen spec + add a test vector** before
-   any tool-minted path ships. This is a real VCITE defect surfaced by this engagement, not merely "flag to
-   maintainers."
+4. **`captured_by` schema bug — FIXED (2026-06-01, commit `40cd791`; was BLOCKING for T2/T4, KS-8).**
+   `schema/vcite.schema.json:35` enum now reads `["author","tool","model"]`, matching SPEC §4.1 (FROZEN) +
+   `models.py` + `vcite.ts:25`. The `captured_by:"tool"` object (the publisher/re-anchor cron's honest
+   provenance) now validates. A regression vector (OV1, `vectors.yaml:248`) + a JSON-Schema-conformance test
+   suite (`implementations/python/tests/test_schema_conformance.py`) were added; Python (69) + tools (171) +
+   JS (75) suites green. **No SemVer bump** (schema-only correction to an already-frozen value). The
+   tool-minted path (T2/T4) is no longer blocked. This was a real VCITE defect surfaced by this engagement,
+   now resolved.
 5. Non-crypto participation UX (APCG G4); legal/Section-230; key-recovery UX; cost/funding (§8.2); i18n;
    bridging-weight formula — name owners before build.
 

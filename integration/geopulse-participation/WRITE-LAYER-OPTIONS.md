@@ -3,6 +3,8 @@
 **Owner:** Chris Graziul / IDEP. **VCITE is IDEP property — NOT a University of Chicago project.**
 **Date:** 2026-06-01. **Status:** synthesis, orchestrator-validated. **Supersedes** the prior "read-only-first, write layer gate-locked" disposition by *reframing* it: the pseudonymous write half is LOAD-BEARING for the self-coordination goal, so this document specifies **how to make it viable**, not whether to drop it.
 
+> **Reframe addendum (2026-06-01, later session — see new [§§9–12](#9-the-reframe-in-force--option-a-as-posture--a-cdso-controlled-staged-opening-ladder)).** The recommendation is now structured as **Option A as a standing POSTURE** (the participatory *validation* layer ships on **informational / non-police** content) **+ a CDSO-controlled, staged-opening LADDER** for police content (CDSOs decide *whether to climb at all*, the *pace*, the *operating-rules once open*, the *per-CDSO/federated scope*), **+ method-pluralism by decision TYPE** (different collective-choice methods for DUAs vs opening-content vs operating-rules, with method-selection-per-type itself a CDSO choice). **Options B and C are no longer competing architectures — they are *rung mechanisms* the ladder may invoke at a police-content rung**, where the B↔C content-readability conflict (§5/§8) is now located. **Three honesty caps govern this material and are stated inline, not softened:** (1) method-pluralism + the ladder are **NET-NEW / desired-but-UNBUILT** design — the shipped CDSO is a single prescriptive board+veto and the distributed-democracy decision procedure is a STUB on an unfrozen basis; do **not** cite either as already providing this; (2) the "quadrilemma" is **OUR analogy, not a formal 4-way impossibility proof**; (3) the decision-property→method mapping is **OUR synthesis**, stated by no single source. §§1–8 below are unchanged validated analysis; §§9–12 are the net-new authored design.
+
 **Method/provenance:** three independent option-dev agents (A/B/C) developed one strategic thrust each against the corrected gates; one independent adversarial pre-mortem (teacher-student) stressed all three; the orchestrator independently re-validated the load-bearing claims against primaries (FRAMEWORK §3:152, §4:173-178, §6:226/229; APCG §3.4/§4.5/§16; VCITE `schema:35` + `vectors.yaml` OV1). Source files: `research/OPT-A-domain-sequencing.md`, `research/OPT-B-operator-blind-crypto.md`, `research/OPT-C-partner-federation.md`, `review/write-layer-premortem.md`, `review/_orientation-{vcite,geopulse}-side.md`.
 
 ---
@@ -22,6 +24,8 @@ and each option survives only by relaxing one conjunct:
 | **C** partner/federation | **open + self** (a funded partner reviews & publishes) | policing + pseudonymous |
 
 This is **not** a defeat of the reframe. It is the precise shape of the path to it: the goal is reachable, but only as a **sequenced roadmap** whose **first step is a cheap, decisive kill-test** — not as any one architecture shipped now. The binding constraints are **G2 (funded moderation)** and **G3 (proven demand)** — *not* the cryptography. Only **B** can ever clear **G1** for policing data; only **C** can cheaply clear **G2**; and **B's G1 mechanism directly conflicts with C's G2 mechanism** (see §5), which is the real open design problem. The recommendation (§6) is the sequence that maximizes P(eventually reaching the literal goal) without shipping anything unsafe or goal-betraying in the interim.
+
+**How to read this with the reframe (§§9–12):** §§1–8 establish the gates and prove the "no single architecture ships the literal goal near-term" result against primaries. The reframe does **not** overturn that result — it *re-homes* it. The "which conjunct to relax" choice (§7) becomes **"which rung mechanism the CDSO ladder invokes at the police-content rung"**; the §6 Phase-0/1/2 roadmap becomes the **mechanism sequence that rung executes**; and the B↔C quadrilemma (§8) becomes the **tradeoff that bites at that specific rung**. The default posture — ship the validation layer on non-police content — is what makes this safe to hold open rather than forced.
 
 ---
 
@@ -128,7 +132,9 @@ These are the **operational write-layer gates**, corrected against the primaries
 
 ## 6. Recommendation — a sequenced roadmap (not a single option, not a stack)
 
-The honest answer to "make the write half viable" is an **ordering**, whose first step is the cheapest and most decisive:
+> **Reframe (§§9–12):** under the CDSO-controlled ladder, this roadmap is **the mechanism sequence a *police-content rung* executes** once a CDSO has decided (by the §10 veto-protective method, behind the §9 gates) to climb to it. It is **not** the path the *informational* validation layer takes — that ships now as the default posture (§9), no kill-test gating, because its threat model names no officer/incident/community member. Read "the write half" below as "the **police-content** write rung"; the kill-test, the B-track, and the C-track are the rung's prerequisites.
+
+The honest answer to "make the [police-content] write rung viable" is an **ordering**, whose first step is the cheapest and most decisive:
 
 **Phase 0 — the cheap decisive gate (do FIRST, before any architecture).**
 Run the **pre-build concierge kill-test on a REAL POLICING passage** (FRAMEWORK §6 — Tier 0 only, no microservice, no crypto), fusing **A's pre-build discipline** with **C's partner-as-recruiter** strength. **Pre-register + timestamp-publish the 4 operational definitions** before the window. **A null result is a KILL** → ship the read-only + individual-data-rights layer and stop (FRAMEWORK §6:229 — this kills the *grail claim*, **not** IDEP's value; read-only is the framework's own directed outcome, not project failure). This is the highest-expected-value step in the entire analysis: near-zero cost, gates everything downstream, and doubles as C's partnership due-diligence. Guard explicitly against sunk-cost relabeling of a null.
@@ -157,11 +163,17 @@ Approaching **two** community orgs *jointly* (e.g. **Invisible Institute + a Sou
 
 The write half is **not** abandoned and **not** indefinitely gate-locked. It is **viable as a sequenced path**, and the first gate (the policing kill-test) is cheap enough to run **now**. What the analysis honestly establishes is that **the literal open-policing-data write is not a near-term ship by any architecture** — so the owner's decision is *which conjunct to relax while the prerequisites mature* (cold domain via A / co-sign-gated via B / mediated via C), with **B as the only architecture whose end-state is the literal goal**. The cheapest way to learn whether any of this is worth building is to run the kill-test — and a null there is information, not failure.
 
+> **Under the CDSO ladder (§9), "which conjunct to relax" is not a one-time owner call — it is a per-rung CDSO decision.** A CDSO that decides to climb to a police-content rung chooses, by the §10 veto-protective method and behind the §9 gates, *which rung mechanism* to invoke: B's co-sign-gated surface (relax *open*), C's mediated surface (relax *open + self*), or hold at the read-only/informational default posture (climb no further). "B is the only architecture whose end-state is the literal goal" survives intact — it simply becomes "B is the only rung mechanism that can *eventually* reach open policing self-coordination" (the top of the ladder, reached only when the §8(a)/(b) step becomes credible). The owner's job is to build the ladder and its gates honestly; the *climbing* is the community's.
+
 **Confidence calibration.** Gate verdicts + disclosures: HIGH (independently re-verified). Ship-probability magnitudes: MODERATE (motivated; trust the ordering). ZK worst-device latency, partner availability, the B↔C reconciliation: MODERATE/UNVERIFIED — the named Phase-0/Phase-1 spikes exist precisely to resolve them cheaply before any large build.
 
 ---
 
 ## 8. The B↔C reconciliation, in full — the operator-blindness / funded-moderation quadrilemma
+
+> **FLAG 2 — this "quadrilemma" is OUR construction by ANALOGY, not a formal theorem.** No 4-way impossibility proof exists, and none is claimed. We argue by analogy to established results: **Zooko's triangle** (identity; Wilcox-O'Hearn 2001 — a conjecture, partly defeasible); **Masnick's Impossibility Theorem** (moderation-at-scale, itself explicitly modeled on **Arrow** — Techdirt 2019, an *essay*, not peer-reviewed → MODERATE as a formal claim) and **Gillespie**, *Custodians of the Internet* ch.4 (2018); **Fishkin's deliberative trilemma** (equality/participation/deliberation); **Buterin's scalability ("blockchain") trilemma** (a sibling pick-any-three framing — verified at Buterin's own 2021 primary, MODERATE-HIGH); and the peer-reviewed privacy↔visibility leg, **"Bugs in our Pockets"** (Abelson et al., *J. Cybersecurity* 2024, T2/HIGH). Treat the table below as a **reasoning aid for what each ladder rung gives up**, not a derived impossibility.
+>
+> **Under the reframe (§9), this entire section is the tradeoff space of *one ladder rung* — the police-content rung** — the point where the operator-blind ↔ policing-visibility leg bites hardest. Informational-content rungs do not touch the policing leg at all, which is why the default posture (ship validation on non-police content, §9) is safe without any of this, and why the police-content rung escalates to the §10 veto-protective method and the three §9 gates.
 
 This is the deepest open problem and the reason the path is a **sequence, not a stack**. Stated precisely:
 
@@ -186,3 +198,92 @@ This is the deepest open problem and the reason the path is a **sequence, not a 
 | operator-blind + open + moderated | **A** (non-policing domain) | drops **policing** |
 
 So the reconciliation **buys "operator-blind + funded-moderated + policing"** — a real, gate-clearing, *shippable* target — but it is **mediated**. Reaching **open** policing writes additionally requires either (a) a code-enforced safety floor strong enough to moderate adversarial doxxing **without** humans (not credible today), or (b) post-hoc moderation (publish-then-takedown) with a **funded** fast-takedown team — which still needs G2 funding and accepts a live-harm window. **That last step is the genuine open research problem; everything before it is careful engineering.** This is why "open self-coordination on policing data" is the *destination*, reached by relaxing "open" first (ship mediated, operator-blind, funded) and re-earning it only when (a) or (b) becomes credible.
+
+---
+
+## 9. The reframe in force — Option A as POSTURE + a CDSO-controlled staged-opening ladder
+
+*Net-new authored design (this session). §§1–8 are the validated substrate; this section re-homes their result.*
+
+**Frame.** Option A stops being a domain *bet* ("ship on cold content, graduate later") and becomes the standing **posture**: the participatory **validation** layer's default home is **informational / non-police** content. The read-only layer is already the Phase-1 plan (DESIGN §0); when a *write* validation surface ships, it ships **here first**, on content whose threat model names no officer, incident, or community member — so the launch-blocking force of G1/G2, which is a property of the *threat model* (FRAMEWORK §1B:41), is absent by construction. No kill-test gates the informational posture.
+
+**Opening police content is a separate decision — and it is not GeoPulse's to make.** It belongs to **CDSOs** (Community Data Stewardship Organizations — GeoPulse's shipped governance unit: a CLT-style tripartite board + community veto, `03-CDSO-Model.md`), taken as a **staged ladder**. Per fractal subsidiarity (`CDSO_FORMATION_TOOLKIT.md:728`: "No higher governance layer can override these decisions without the CDSO's explicit, revocable consent"), each CDSO decides:
+- **whether to climb at all** — including *never*; read-only/informational is a legitimate terminal state, not a failure;
+- **the pace / sequence** of rungs;
+- **the operating rules once open** (moderation, dispute, signal classes);
+- **the per-CDSO / federated scope** — federation is voluntary and revocable (`:729`), so a federation cannot push a CDSO up a rung.
+
+**B and C are recast as RUNG MECHANISMS, not competing architectures.** At a police-content rung, the ladder may invoke **B** (operator-blind crypto — the only mechanism that clears G1 for policing data by construction, §3) and/or **C** (a funded, mission-aligned partner — the G2 unlock, §4). The §6 Phase-0/1/2 roadmap *is* the mechanism sequence such a rung executes: kill-test first; on a PASS, B's ZK-spike and C's funded partner in parallel; and the **B↔C content-readability conflict (§5/§8) is that rung's gating open design problem** — it lives here, on the police-content rung, not as a doc-level dilemma.
+
+> **FLAG 1 — method-pluralism + this ladder are NET-NEW design, desired-but-UNBUILT. Do NOT cite the shipped CDSO or the distributed-democracy programme as already providing them.** Verified against primaries this session: (i) the programme's decision *procedure* is a literal **STUB** on an **unfrozen** basis — the deliberative-democracy discipline card is titled "(STUB)", its completion BLOCKED on a bibliography import + a collaborator, and `basis_frozen` STAYS FALSE (`SYNTHESIS_gateL.md:25`); (ii) the **shipped CDSO is a single PRESCRIPTIVE design** — one `templates: ['Governance Design']`, a tripartite board + community veto, **no method selector** (`StartCdso.tsx:108-112`); it varies **threshold/veto** by decision type (`03-CDSO-Model.md:52-58`), not method *family*. The ladder is a **composition of existing primitives** (subsidiarity + DARK-until-threshold + the decision-rights matrix); the method matrix (§10) is a **scaffold to author**. Both are well-motivated by the primaries and specified by neither.
+
+**Three hard gates are baked into every rung** (escalating with stakes; all three are the substrate programme's *own* flagged requirements, not our inventions):
+
+- **Gate R1 — DARK-until-threshold.** No rung opens — *informational or police* — until the governing board crosses a **stated threshold** (minimally ≥ functional majority of seats filled) **AND ≥1 real CDSO is operating and has consented to report back** (programme BR-6, `SYNTHESIS.md:163`; Charter D-D). The product menu stays dark until a community-led board exists to turn it on. **No board, no rung.**
+- **Gate R2 — placebo-null BLOCKING gate (+ live HALT).** A rung's "the community validated this" signal must be **referent-backed, not metric-backed**: random/bot micro-acts must **not** yield coordination structure above chance (programme blocking gate, `SYNTHESIS.md:184`; B-9). No points/streaks/leaderboards as the *source of meaning* (this also satisfies G7's beneficiary test, §1). If the placebo-null fails — if manufactured/astroturfed activity is indistinguishable from real validation — the rung **halts**. Most dangerous on contested police content.
+- **Gate R3 — IRB wall.** **No real-human participation or report-back on any rung precedes IRB** (programme Phase-4 gate, `00_CHARTER.md:126`). Method-pluralism is being designed on a substrate that is itself pre-freeze; the wall keeps the design honest about that.
+- **Police-content escalation.** A police-content rung inherits **DUA-grade irreversibility** (police-data annotation, once shared/validated, can't be unshared). Its *opening decision* therefore escalates from the lighter informational method to the **veto-protective method** (§10, DUA row): high-consensus + an affected-community-segment veto / sociocratic consent. Its *mechanism sequence* is the §6 roadmap; its *tradeoff space* is the §8 quadrilemma.
+
+**Ladder schematic** (illustrative; a CDSO authors its own rungs — content-class × validation-scope × per-CDSO opt-in):
+
+| Rung | Content class | Opening method (§10) | Rung mechanism (§§2–4) | Gates |
+|---|---|---|---|---|
+| **0** | Read-only / individual-data-rights (all content) | n/a — the default posture (FRAMEWORK's first on-ramp) | — | — |
+| **1** | **Informational write** (curriculum, methodology, public-document/policy annotation) | Deliberative + delegated (forum sets rung conditions) | direct pseudonymous write (no police threat model) | R1 · R2 · R3 |
+| **2** | **Sensitive non-police** (affected-community consent required) | Deliberative + **consent of the affected community** | B optional · C optional | R1 · R2 · R3 |
+| **3** | **Police content** | **DUA-grade veto-protective** (§10) | **B (operator-blind) + C (funded partner); B↔C reconciliation required (§8)** | R1 · R2 · R3 + escalation; §6 roadmap; kill-test first |
+| **4** | **Open police self-coordination** | veto-protective + standing review | B end-state + §8(a)/(b) safety floor | all + the genuine open research problem (§8) |
+
+Rungs are **CDSO-local and revocable**: a rung can be re-closed (subsidiarity gives the CDSO standing), and a CDSO may stop permanently at any rung — Rung 0 included.
+
+---
+
+## 10. Decision-type × method-family matrix — authored design (NOT a found artifact)
+
+> **FLAGS 1 + 3.** This matrix is **net-new** (FLAG 1), and the decision-property→method mapping is **OUR synthesis, stated by no single source** (FLAG 3). It **generalizes** the shipped decision-rights matrix — which varies the *vote threshold / veto* by decision type (`03-CDSO-Model.md:52-58`: majority / 2/3 / 2/3 + ratification / community-segment veto) — to vary the **method *family*** by decision type, drawing the method vocabulary from the programme's STUB bibliography wishlist (consensus/consent, sortition, liquid/delegative, deliberative polling, participatory budgeting, social-choice — `discipline_card…:18-24`, un-imported). The in-grain precedent: GeoPulse already varies mechanism **by scale** (`FRACTAL_COMMONS_MODEL.md:17`: "the principle … is the same; the mechanism (board vote vs. treaty ratification) differs"); **scale→type is the natural extension.** The mapping is defensible from **Ostrom** (graduated/nested; principles 3/5/8), **Arrow** (no aggregation rule is universal → method must vary), **Fishkin** (deliberation↔participation tradeoff), and **PolicyKit** (one substrate, many methods — UIST 2020) — but it is a **grounded design synthesis, not a literature finding.**
+
+| Decision type | Candidate method family | Driving property |
+|---|---|---|
+| **DUA** (external party uses community data) | **Veto-protective**: high-consensus + affected-community-segment **veto** / sociocratic consent (≈ the shipped "consent negotiations" cell, `03-CDSO-Model.md:57`) | High stakes + **low reversibility** (shared data can't be unshared); the affected community must be able to bind |
+| **Opening content for validation** (the ladder rung) | **Deliberative + delegated**: a forum sets rung conditions, execution delegated; per-rung gate | Reversible-ish / pilotable for *informational* content → lighter method; **police-content rungs inherit DUA-grade irreversibility → escalate to veto-protective** |
+| **Operating rules once open** (moderation, dispute, signal classes) | **Majoritarian board vote / liquid delegation** to a working group; revisable on cadence | Reversible + iterative → fast, low-ceremony, revisit quarterly |
+| **Federation / scope** (join a federation; interop) | **Consent + explicit REVOCABLE opt-in** (already specified, `CDSO_FORMATION_TOOLKIT.md:728-729`) | Sovereignty-sensitive; **exit must remain** → voluntary, never majority-imposed |
+| **Calibration** (discipline / strain / score thresholds) | **Sortition panel or expert-delegated + community RATIFICATION** | Technical + low day-to-day salience → delegate to a capable subset, ratify for legitimacy |
+
+**Method-selection-per-type is itself a CDSO choice (meta-pluralism).** The shipped model hard-codes the meta-choice as "tripartite board + veto, always"; making *which method governs which decision type* a community decision is the net-new move. The rows above are a **default starting menu** a CDSO may adopt, amend, or replace — not a prescription. (The owner-open items — the **DESIGN §3** Sybil fix, depth carry-over on accepted revision, the calibration knobs — all live in the **Calibration** row, decided by sortition/expert-delegation + ratification rather than set by the operator.)
+
+---
+
+## 11. Identity at each rung — Zooko's triangle + CDSO-local petnames
+
+The identity requirement (DESIGN §4; G4/G5) is a **trilemma**, mapped onto **Zooko's triangle** (Wilcox-O'Hearn 2001): of *decentralized / secure / human-meaningful*, pick ~2.
+- **operator-blind** ≈ *decentralized* (the platform cannot deanonymize contributors);
+- **usable pseudonyms** ≈ *human-meaningful* (low-friction, memorable, reputation-bearing);
+- **Sybil-resistant** ≈ *secure* (one-person-one-voice; resists sockpuppet flooding of validation).
+
+You cannot maximize all three near-term: operator-blind + Sybil-resistant forces costly/centralized proof-of-personhood (kills usability or blindness); operator-blind + usable invites Sybils; Sybil-resistant + usable tends to require an operator who can see/link identities — exactly the **G1 relink map**.
+
+**The escape is petnames (Stiegler/Miller): drop GLOBAL human-meaningful names; keep CDSO-LOCAL trusted pseudonyms.** Per-community identity scoping, not platform-global identity — which **dovetails with the per-CDSO ladder**: identity is scoped to the same unit that governs opening, and composes with B's mechanism (HD-derived per-passage keys, ZK reputation-tier proofs) at the police-content rung. **Cap:** Zooko's triangle is a conjecture, partly defeasible (Namecoin-style "cheats") — a strong heuristic, not a proven impossibility (MODERATE on the impossibility; HIGH on the framing's existence/content).
+
+---
+
+## 12. Limits the design must respect + honesty caps + verified literature
+
+**The substrate programme's OWN flagged risks (carry these — they are its self-critique, triangulated where noted):**
+1. **Advantage-amplification / Matthew effect** *(strongest, most decision-relevant)*: a uniform participation layer **widens the absolute participation gap**, because it lowers the activation threshold uniformly on unequal baselines (`DEVPSYCH.md:99`; B-10; SR-2). For police content, the validators who show up may be the already-resourced — the wrong skew for contested data. *Design response:* **who self-selects OUT is a named, measured outcome** of every rung, not an afterthought.
+2. **Frame-restriction — a participation layer cannot self-validate** (`SYNTHESIS.md:237`, SR-1; Gate-L SOC FAIL): opening a rung is **not evidence it was right to open it.** "Democracy works" is a coordinate-restriction artifact unless anti-democratic coordinates are full coordinates. *Design response:* the ladder's success criterion is **coordination-change on a real referent, never engagement volume** (= Gate R2).
+3. **Placebo-null** = **Gate R2.**  4. **Riggability / outcome-conditioned sampling** is the programme's **#1 methods risk** (`00_CHARTER.md:116`; `ECON.md:23,37`): a kill-switch used as a halt condition is "near-theatrical," and survivorship sampling manufactures agent-locus. *Design response:* pre-register the kill-test's 4 operational definitions + decision rule **before** the window (§6 Phase 0); guard against sunk-cost relabeling of a null.
+5. **DARK-until-threshold** = **Gate R1.**  6. **IRB wall** = **Gate R3.**  7. **Foundational immaturity** *(carry as context)*: the decision *mechanism* is a STUB, the CDSS basis is **unfrozen**, the bibliography import is undone — method-pluralism is being designed on a pre-freeze substrate. This is *why* the §10 matrix is authored as a scaffold, not wired to the programme.
+
+**The three honesty caps, consolidated (do NOT soften):**
+- **FLAG 1** — method-pluralism + the staged-opening ladder are **NET-NEW / desired-but-UNBUILT**; the shipped CDSO is single-prescriptive (board+veto), the programme's procedure is a STUB on an unfrozen basis. Never cite either as already providing this. *(§9, §10.)*
+- **FLAG 2** — the "quadrilemma" is **OUR analogy, not a 4-way impossibility proof.** *(§8.)*
+- **FLAG 3** — the decision-property→method mapping is **OUR synthesis**, stated by no single source; grounded design, not a citable finding. *(§10.)*
+
+**Verified literature (pre-publication check — `review/_source-verification-2026-06-01.md`; three prior MODERATE/folk flags resolved against primaries this session):**
+- **Roberts, *Behind the Screen* (Yale UP 2019)** — T2, **HIGH** (was T3/MODERATE/not-fetched; verified at the Yale UP primary). Funded moderation is real, costly human labor — grounds the G2 leg and the B↔C "a human must *read* content" premise.
+- **Wikipedia graduated-trust** — T3, **MODERATE-HIGH** (was MODERATE/not-fetched; semi-protection, pending-changes, and the autoconfirmed 10-edit/4-day threshold verified at the policy pages). A real-world graduated-trust precedent for the ladder + the operating-rules method.
+- **Buterin's scalability ("blockchain") trilemma** — T3, **MODERATE-HIGH** (was T4/folk-framing; **prior "no primary" overturned** — Buterin defines it in his own 2021-04-07 post). A sibling pick-any-three framing for the §8 analogy list (rhetorical reach only; below HIGH as a personal-blog primary).
+- Other §8 anchors unchanged: **"Bugs in our Pockets"** (Abelson et al., *J. Cybersecurity* 2024) T2/HIGH; **Arrow** (1951) T2/HIGH; **Ostrom** (1990) T2/HIGH; **Gillespie** *Custodians* (2018) T2/HIGH; **PolicyKit** (UIST 2020) T2/HIGH; **Masnick** (Techdirt 2019) T3/MODERATE (essay, not peer-reviewed); **Zooko's triangle** + **petnames** T3 (conjecture; MODERATE on impossibility); **Fishkin** deliberative trilemma T2/T3 MODERATE-HIGH; **News Genius harassment** (Dawson/Bailey 2016) T3, n=1 cautionary anchor.
+
+**Spec-safety (unchanged — PASS by construction).** All participatory data — validation depth, discussion, revisions, and any per-rung method/governance state — remains **additive under `enrichment.*` only** (hash computed over `target` alone → hash-inert; FROZEN set untouched). An accepted text revision **mints a NEW VCITE object** (`supersedes_vcite_id → result_vcite_id`), never mutating `text_exact`/`hash`. The ladder, the matrix, and the method state are **governance metadata, not VCITE schema** — they live in the APCG write-model + the `enrichment.*` projection (§5/DESIGN §5), so none of §§9–11 touches the spec. The one prior schema blocker, the `captured_by` enum, **is fixed** (`schema:35` = `["author","tool","model"]`; OV1 regression vector; suites green).
