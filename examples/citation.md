@@ -42,7 +42,7 @@ attributes:
 | `vcite-id`           | Yes      | VCITE object identifier              |
 | `vcite-hash`         | Yes      | SHA-256 passage fingerprint          |
 | `vcite-relation`     | No       | Semantic relation (default: supports)|
-| `vcite-captured-by`  | No       | "author" or "model"                  |
+| `vcite-captured-by`  | No       | "author", "tool", or "model"         |
 
 The filter emits `<span data-vcite>` elements in HTML output and
 injects the corresponding JSON-LD `<script>` blocks into `<head>`.
