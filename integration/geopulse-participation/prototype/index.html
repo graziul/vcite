@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCITE × IDEP/GeoPulse — Participatory Annotation Layer (read-only prototype)</title>
+<!--
+  WORKED-EXAMPLE PROTOTYPE — not production. Embodies A1's `render_geopulse_shell()` target
+  (GeoPulse-skinned drawer + ToC + two-axis validation badge + toggleable validation overlay).
+  Phase-1 posture (DESIGN.md v2 §0): the READ-ONLY layer is the plan. The pseudonymous WRITE layer
+  (validation depth-write, forum, revision proposals) is shown as clearly-labeled, gate-locked MOCK.
+  Self-contained: no build, no service, no external assets. Open in any browser.
+-->
+<style>
+  :root{
+    /* GeoPulse design tokens (DESIGN_SYSTEM.md) */
+    --idep-primary:#1A3A52; --idep-accent:#C4622D; --idep-cream:#F4ECD8;
+    --trust-verified:#2D5943; --trust-community:#2E7D96; --trust-pending:#D4A15B; --trust-official:#1A3A52;
+    --ink:#1B1B1D; --muted:#5b6b75; --line:#e3e0d6; --paper:#fffdf7; --card:#ffffff;
+    --sans:"Lexend",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --tocw:280px; --drawerw:min(460px,94vw);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--idep-cream);line-height:1.6}
+  a{color:var(--idep-accent)}
+  .topbar{background:var(--idep-primary);color:#fff;padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .topbar b{font-family:var(--serif)}
+  .badge-phase{background:var(--trust-pending);color:#1b1b1d;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:600}
+  .controls{margin-left:auto;display:flex;gap:14px;align-items:center}
+  .switch{display:inline-flex;gap:7px;align-items:center;cursor:pointer;font-size:13px}
+  .switch [role=switch]{width:38px;height:20px;border-radius:11px;background:#88a;position:relative;transition:.18s var(--ease);border:0}
+  .switch [role=switch][aria-checked=true]{background:var(--trust-verified)}
+  .switch [role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s var(--ease)}
+  .switch [role=switch][aria-checked=true]::after{left:20px}
+
+  .layout{display:grid;grid-template-columns:var(--tocw) 1fr;gap:0}
+  @media(max-width:880px){.layout{grid-template-columns:1fr}.toc{display:none}}
+  .toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);background:var(--paper)}
+  .toc h2{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .toc a{display:block;padding:7px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);font-size:14px}
+  .toc a .n{font:600 11px/1 var(--mono);color:#fff;background:var(--idep-primary);border-radius:5px;padding:2px 6px;margin-right:7px}
+
+  .wrap{max-width:720px;margin:0 auto;padding:40px 28px 120px}
+  .doc h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;margin:.2em 0 .1em}
+  .doc .sub{color:var(--muted);font-size:1.02rem;margin-bottom:1.4em}
+  .cw{background:#fff4e5;border:1px solid var(--trust-pending);border-radius:8px;padding:8px 12px;font-size:13px;color:#7a4b00;margin:0 0 1.4em}
+  .doc p{margin:0 0 1.15em;font-size:1.06rem}
+
+  /* Pillar A — the annotation mark (= HF .ann; reuses VCITE .vcite-mark semantics) */
+  .ann{cursor:pointer;border-radius:3px;padding:.02em 2px;background:transparent;border-bottom:2px solid var(--line);transition:background .12s var(--ease)}
+  .ann:hover,.ann:focus-visible{background:#fff3cf;outline:none}
+  .ann .n{font:600 .62em/1 var(--mono);color:#fff;border-radius:5px;padding:.12em .42em;margin-left:.22em;vertical-align:.25em;background:var(--idep-primary)}
+  .ann.active{background:var(--idep-primary);color:#fff}
+  /* Validation OVERLAY (toggle): depth encoded by UNDERLINE-WEIGHT (primary) + faint tint (reinforcement only).
+     Never opacity/colour alone — the badge + numeric tier label in the drawer always carries the meaning (WCAG 1.4.1/1.4.11). */
+  body.overlay-on .ann[data-tier="well"]{border-bottom:4px solid var(--trust-verified);background:rgba(45,89,67,.08)}
+  body.overlay-on .ann[data-tier="reviewed"]{border-bottom:3px solid var(--trust-community);background:rgba(46,125,150,.08)}
+  body.overlay-on .ann[data-tier="emerging"]{border-bottom:2px dashed var(--trust-pending);background:rgba(212,161,91,.10)}
+  body.overlay-on .ann[data-tier="unreviewed"]{border-bottom:2px dotted var(--muted)}
+
+  /* Drawer (= HF .drawer) */
+  .scrim{position:fixed;inset:0;background:rgba(20,30,40,.28);opacity:0;pointer-events:none;transition:.18s var(--ease)}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100vh;width:var(--drawerw);background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.12);transform:translateX(102%);transition:transform .22s var(--ease);z-index:30;display:flex;flex-direction:column}
+  .drawer.show{transform:translateX(0)}
+  @media(prefers-reduced-motion:reduce){.drawer,.scrim,.ann{transition:none}}
+  .dr-head{padding:18px 20px 10px;border-bottom:1px solid var(--line)}
+  .dr-eyebrow{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .pill{background:var(--idep-primary);color:#fff;border-radius:5px;padding:2px 7px;font-size:11px}
+  .dr-theme{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:.4em 0 0}
+  .dr-close{position:absolute;top:14px;right:16px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--muted)}
+  .dr-body{padding:16px 20px;overflow:auto;flex:1}
+  .dr-quote{font-family:var(--serif);font-size:1.05rem;border-left:3px solid var(--idep-accent);padding-left:12px;color:#333;margin:.2em 0 1em}
+
+  /* Pillar B — two-axis validation badge (source × depth-tier). Each state = colour + ICON + TEXT (WCAG 1.4.1). */
+  .badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+  .vbadge{display:inline-flex;gap:6px;align-items:center;border-radius:6px;padding:3px 9px;font-size:12.5px;font-weight:600;border:1px solid transparent}
+  .src-official{background:#e6edf3;color:var(--trust-official);border-color:#c3d0db}
+  .src-community{background:#e2f0f4;color:var(--trust-community);border-color:#b8dde6}
+  .src-peer{background:#e6f1ea;color:var(--trust-verified);border-color:#bcdcc8}
+  .src-ai{background:#fbf2e3;color:#8a5a12;border-color:#e8d3a8}
+  .tier-well{background:#e6f1ea;color:var(--trust-verified);border-color:#bcdcc8}
+  .tier-reviewed{background:#e2f0f4;color:var(--trust-community);border-color:#b8dde6}
+  .tier-emerging{background:#fbf2e3;color:#8a5a12;border-color:#e8d3a8}
+  .tier-unreviewed{background:#eef0f1;color:var(--muted);border-color:#dadfe2}
+  .vbadge .depth{font-family:var(--mono);font-size:11px;opacity:.8}
+  .breakdown{font-family:var(--mono);font-size:12px;color:#444;background:#faf8f1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+  .breakdown .row{display:flex;justify-content:space-between}
+  .breakdown .bar{height:7px;background:var(--trust-verified);border-radius:3px;margin-top:2px}
+  .gloss{font-size:12.5px;color:var(--muted);margin:.2em 0 1.2em}
+
+  .src-card{display:block;border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-decoration:none;color:inherit;margin-bottom:12px}
+  .src-card:hover{border-color:#c9c3b2;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .src-card .st{font-weight:600}
+  .src-card .sm{font-size:12.5px;color:var(--muted)}
+  .fp{font-family:var(--mono);font-size:11px;background:#f5f3ec;border:1px solid var(--line);border-radius:8px;padding:9px 11px;word-break:break-all;color:#444;margin:0 0 6px}
+  .fp .lbl{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+  .fp .ok{color:var(--trust-verified);font-weight:600}
+
+  /* Gate-locked WRITE layer (MOCK) */
+  .mock{margin-top:16px;border:1px dashed var(--idep-accent);border-radius:10px;background:#fdf6ef}
+  .mock .h{background:#f6e7d8;color:#7a3d12;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:9px 9px 0 0;display:flex;gap:8px;align-items:center}
+  .mock .b{padding:12px;opacity:.92}
+  .cmt{border-top:1px solid var(--line);padding:9px 0;font-size:13.5px}
+  .cmt:first-child{border-top:0}
+  .cmt .who{font:600 12px/1 var(--mono);color:var(--trust-community)}
+  .cmt .role{font-size:11px;color:var(--muted);margin-left:6px}
+  details.rev{margin-top:10px;font-size:13px}
+  details.rev summary{cursor:pointer;font-weight:600;color:var(--idep-primary)}
+  .diff .del{background:#fde8e8;text-decoration:line-through;color:#9b1c1c}
+  .diff .ins{background:#e6f4ea;color:#1e6e36}
+  .dr-nav{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}
+  .dr-nav button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px;cursor:pointer;font-size:13px}
+
+  /* Reader-selection action bar (Pillar C; read-side emits a selector payload) */
+  .selbar{position:fixed;display:none;z-index:40;background:var(--idep-primary);color:#fff;border-radius:8px;padding:5px;gap:4px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+  .selbar.show{display:flex}
+  .selbar button{background:transparent;border:0;color:#fff;font-size:12.5px;padding:4px 9px;cursor:pointer;border-radius:5px}
+  .selbar button:hover{background:rgba(255,255,255,.15)}
+  .footer{max-width:720px;margin:0 auto;padding:0 28px 60px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <b>VCITE × IDEP/GeoPulse</b> · Participatory Annotation Layer
+  <span class="badge-phase">PROTOTYPE · read-only Phase-1</span>
+  <div class="controls">
+    <label class="switch" title="Toggle the validation overlay (intensity ∝ weighted depth; the badge always carries the meaning)">
+      <span>Validation overlay</span>
+      <button role="switch" aria-checked="false" id="ovToggle" aria-label="Toggle validation overlay"></button>
+    </label>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <a href="#" data-n="1"><span class="n">1</span>CPD district reorganization</a>
+    <a href="#" data-n="2"><span class="n">2</span>Consent-decree compliance</a>
+    <a href="#" data-n="3"><span class="n">3</span>Gang-database status</a>
+  </nav>
+
+  <main>
+    <div class="wrap">
+      <article class="doc">
+        <h1>Policing data in Chicago — a community-annotated reading</h1>
+        <p class="sub">Each highlighted passage is a VCITE-verifiable citation. Click it to see the source,
+          its passage fingerprint, and its validation status. Toggle the overlay to see validation depth at a glance.</p>
+        <div class="cw">⚠ Content note: this sample discusses policing. "Not right now" is always a one-tap, zero-penalty option in the live system.</div>
+
+        <p>Chicago's policing landscape changes faster than any single team can track.
+          <span class="ann" data-n="1" data-tier="well" tabindex="0">CPD reorganized its district boundaries and revised its use-of-force policy multiple times since 2017<span class="n">1</span></span>,
+          which means content written even a year ago can quietly drift out of date.</p>
+
+        <p>Accountability mechanisms evolve too.
+          <span class="ann" data-n="2" data-tier="reviewed" tabindex="0">The 2019 consent decree produces quarterly compliance reports tracked by an independent monitor<span class="n">2</span></span>,
+          and the benchmarks themselves shift between reporting periods.</p>
+
+        <p>Some claims are harder to keep current.
+          <span class="ann" data-n="3" data-tier="unreviewed" tabindex="0">The gang database that drew scrutiny was officially disbanded, and a successor system's status is contested<span class="n">3</span></span>.
+          Passages like this start at depth&nbsp;0 — surfaced by an AI source-check, awaiting human review.</p>
+      </article>
+    </div>
+    <div class="footer">
+      <p><strong>This is a read-only Phase-1 prototype.</strong> The validation badge here reflects editorial + AI-derived
+      status. The <em>pseudonymous write layer</em> (community depth-accrual, the forum, and revision proposals — shown
+      as clearly-labeled MOCK inside the drawer) is a <strong>gate-locked extension</strong> that does not ship in Phase 1
+      on policing data: it requires a no-operator-relink-map identity architecture, funded moderation, and a passing
+      pre-build empty-room kill-test (DESIGN.md v2 §8). Production reuses GeoPulse's shipped React VCITE components.</p>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTheme" aria-hidden="true">
+  <div class="dr-head">
+    <div class="dr-eyebrow"><span class="pill" id="drPill">§1</span><span>VERIFIED CITATION</span></div>
+    <h2 class="dr-theme" id="drTheme">—</h2>
+    <button class="dr-close" id="drClose" aria-label="Close">✕</button>
+  </div>
+  <div class="dr-body" id="drBody"><!-- filled by JS --></div>
+  <div class="dr-nav">
+    <button id="drPrev">← Previous</button>
+    <button id="drNext">Next →</button>
+  </div>
+</aside>
+
+<div class="selbar" id="selbar" role="toolbar" aria-label="Selection actions">
+  <button data-act="validate">✓ Validate</button>
+  <button data-act="comment">💬 Comment</button>
+  <button data-act="source">+ Suggest source</button>
+</div>
+
+<script>
+// Illustrative data only. In production this is enrichment.validation/discussion/revisions, projected
+// from the APCG read-only API; depth is assurance-weighted (AI=0). Here it is hand-seeded for the demo.
+const DATA = {
+  1:{theme:"CPD district reorganization", quote:"CPD reorganized its district boundaries and revised its use-of-force policy multiple times since 2017",
+     src:{type:"official",label:"Government / official record",cls:"src-official",title:"CPD General Orders & district maps (2017–2025)",meta:"City of Chicago · official record"},
+     tier:{key:"well",cls:"tier-well",label:"Well-validated",depth:"2.10"},
+     breakdown:[["Reputation-bearing","2 × 1.00","2.00",100],["Pseudonymous","1 × 0.10","0.10",5],["AI-assisted","1 × 0.00","0.00 (advisory)",0]],
+     hash:"sha256:9f2c…(byte-exact to source)", verified:true,
+     comments:[["SteadyLantern","Community Reviewer","Confirmed against the 2021 and 2023 order revisions."],["QuietBridge","Reviewer","The 2017 baseline date checks out."]],
+     rev:{summary:"Updated 2026-04: previously '2019'; corrected to '2017' [CPD order index].",del:"since 2019",ins:"since 2017"}},
+  2:{theme:"Consent-decree compliance", quote:"The 2019 consent decree produces quarterly compliance reports tracked by an independent monitor",
+     src:{type:"peer",label:"Investigative journalism",cls:"src-peer",title:"Independent Monitoring Team — Quarterly Reports",meta:"IMT · 2020–2025 · verified link"},
+     tier:{key:"reviewed",cls:"tier-reviewed",label:"Reviewed",depth:"0.85"},
+     breakdown:[["Reputation-bearing","0 × 1.00","0.00",0],["Pseudonymous","8 × 0.10","0.80",40],["Anonymous","5 × 0.01","0.05",3]],
+     hash:"sha256:41ab…(byte-exact to source)", verified:true,
+     comments:[["BriskHarbor","Community member","The monitor cadence is quarterly, but the 9th report slipped."]],
+     rev:null},
+  3:{theme:"Gang-database status", quote:"The gang database that drew scrutiny was officially disbanded, and a successor system's status is contested",
+     src:{type:"ai",label:"AI-assisted (advisory, weight 0)",cls:"src-ai",title:"AI source-check — pending human review",meta:"models do legwork; humans decide"},
+     tier:{key:"unreviewed",cls:"tier-unreviewed",label:"Unreviewed",depth:"0.00"},
+     breakdown:[["AI-assisted","1 × 0.00","0.00 (advisory only)",0]],
+     hash:"sha256:c70e…(byte-exact to source)", verified:true,
+     comments:[], rev:null}
+};
+const ORDER=[1,2,3]; let cur=null;
+const $=s=>document.querySelector(s);
+// SECURITY: escape every data-derived value before it enters innerHTML. In production the comment bodies,
+// pseudonyms and revision diffs below are UNTRUSTED user content — never interpolate them raw. Production
+// is React (auto-escapes); for any rich/HTML content use a sanitizer (DOMPurify). This prototype escapes.
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const drawer=$('#drawer'), scrim=$('#scrim'); let lastFocus=null;
+
+function srcType(d){return {official:'PAPER',peer:'REPORT',community:'TESTIMONY',ai:'AI'}[d.src.type]||'SOURCE';}
+function render(n){
+  const d=DATA[n]; if(!d) return;
+  $('#drPill').textContent='§'+n; $('#drTheme').textContent=d.theme;
+  const bk=d.breakdown.map(r=>`<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])} = ${esc(r[2])}</span></div><div class="bar" style="width:${Number(r[3])||0}%"></div>`).join('');
+  const cmts=d.comments.length? d.comments.map(c=>`<div class="cmt"><span class="who">${esc(c[0])}</span><span class="role">${esc(c[1])}</span><div>${esc(c[2])}</div></div>`).join('') : '<div class="cmt" style="color:#888">No community discussion yet — this passage is at depth 0.</div>';
+  const rev=d.rev? `<details class="rev"><summary>Accepted revision history (1)</summary><p>${esc(d.rev.summary)}</p><p class="diff"><span class="del">${esc(d.rev.del)}</span> → <span class="ins">${esc(d.rev.ins)}</span></p></details>` : '';
+  $('#drBody').innerHTML=`
+    <p class="dr-quote">“${esc(d.quote)}”</p>
+    <div class="badges">
+      <span class="vbadge ${d.src.cls}">${esc(d.src.label)}</span>
+      <span class="vbadge ${d.tier.cls}">${esc(d.tier.label)}<span class="depth">· depth ${esc(d.tier.depth)}</span></span>
+    </div>
+    <div class="breakdown">${bk}</div>
+    <p class="gloss">Depth weights validations by how hard the contributor's identity is to forge, so a few accountable
+      reviews count for more than many anonymous ones — and no one's identity is linked across passages. AI carries weight 0.</p>
+    <a class="src-card" href="#" onclick="return false"><div class="st">${esc(d.src.title)}</div><div class="sm">${esc(srcType(d))} · ${esc(d.src.meta)}</div></a>
+    <div class="fp"><span class="lbl">Passage fingerprint (SHA-256)</span>${esc(d.hash)} <span class="ok">${d.verified?'✓ hash verified':''}</span></div>
+    <div class="mock">
+      <div class="h">🔒 GATE-LOCKED MOCK — pseudonymous write layer (not shipping in Phase 1 on policing data)</div>
+      <div class="b">
+        <div style="font-size:12px;color:#7a3d12;margin-bottom:6px">Per-passage pseudonymous discussion (illustrative):</div>
+        ${cmts}
+        ${rev}
+      </div>
+    </div>`;
+}
+function open(n){
+  cur=n; render(n);
+  document.querySelectorAll('.ann').forEach(a=>a.classList.toggle('active', +a.dataset.n===n));
+  lastFocus=document.activeElement;
+  drawer.classList.add('show'); scrim.classList.add('show'); drawer.setAttribute('aria-hidden','false');
+  $('#drClose').focus();
+}
+function close(){
+  drawer.classList.remove('show'); scrim.classList.remove('show'); drawer.setAttribute('aria-hidden','true');
+  document.querySelectorAll('.ann').forEach(a=>a.classList.remove('active'));
+  if(lastFocus) lastFocus.focus(); cur=null;
+}
+function step(d){ if(cur==null) return; const i=ORDER.indexOf(cur); const j=(i+d+ORDER.length)%ORDER.length; open(ORDER[j]); }
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.ann'); if(a){open(+a.dataset.n);return;}
+  const t=e.target.closest('.toc a'); if(t){e.preventDefault();open(+t.dataset.n);return;}
+});
+document.addEventListener('keydown',e=>{
+  const a=e.target.closest&&e.target.closest('.ann');
+  if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+a.dataset.n);return;}
+  if(!drawer.classList.contains('show'))return;
+  if(e.key==='Escape')close(); if(e.key==='ArrowLeft')step(-1); if(e.key==='ArrowRight')step(1);
+});
+$('#drClose').onclick=close; scrim.onclick=close; $('#drPrev').onclick=()=>step(-1); $('#drNext').onclick=()=>step(1);
+
+// Validation overlay toggle (role=switch)
+$('#ovToggle').addEventListener('click',function(){
+  const on=this.getAttribute('aria-checked')!=='true';
+  this.setAttribute('aria-checked',String(on)); document.body.classList.toggle('overlay-on',on);
+});
+
+// Reader-selection → floating action bar (read-side; emits a TextQuoteSelector payload in production)
+const selbar=$('#selbar');
+document.addEventListener('mouseup',()=>{
+  const s=window.getSelection(); const txt=s&&s.toString().trim();
+  if(txt&&txt.length>3&&s.rangeCount){
+    const r=s.getRangeAt(0).getBoundingClientRect();
+    selbar.style.top=(window.scrollY+r.top-44)+'px'; selbar.style.left=(window.scrollX+r.left)+'px'; selbar.classList.add('show');
+  } else selbar.classList.remove('show');
+});
+selbar.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  alert('Selection action: "'+b.dataset.act+'"\\n\\n(Read-side demo: in production this emits a W3C TextQuoteSelector payload — text_exact + before/after + offsets — to create a VCITE target. The write path itself is gate-locked, DESIGN.md §8.)');
+  selbar.classList.remove('show');
+});
+</script>
+</body>
+</html>
