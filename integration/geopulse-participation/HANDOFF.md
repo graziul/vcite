@@ -3,6 +3,8 @@
 **From:** vcite session, 2026-06-01. **Owner:** Chris Graziul / IDEP. **VCITE is IDEP property.**
 **Read order:** this file → `DESIGN.md` (v2) → `review/teacher-student-summary.md` → `research/A1..A6`.
 
+> **NEXT SESSION START HERE → [§ "Next session — continue here: CDSO-governed staged opening + per-decision-type method pluralism"](#next-session--continue-here-cdso-governed-staged-opening--per-decision-type-method-pluralism) (end of file).** Owner decision this session: Option A ships the validation layer on **informational / non-police** content; opening to police content is a **separate, CDSO-controlled, staged ladder** (CDSOs decide whether/pace/rules/federated scope); decision-method is **plural by decision TYPE** (DUA vs opening-content vs operating-rules). The decision-type×method matrix + the ladder are **NET-NEW, desired-but-UNBUILT** design to author next.
+
 ## What this is (lead framing)
 This specifies **GeoPulse's own anticipated VCITE "Phase 3"** (`docs/design/VCITE_APCG_INTEGRATION.md` §4.3:
 reader-contributed `{captured_by:author}` VCITE + learner-facing claim display), extended with a participatory
@@ -81,6 +83,8 @@ Deepest open problem = the **B↔C conflict** (funded moderation must *read* con
 - `review/student-attack.md`, `review/teacher-student-summary.md`, `review/validation-report.md` — the first pre-mortem trail (read-only-first decision).
 - `review/write-layer-premortem.md` — the **independent adversarial pre-mortem of A/B/C** (teacher-student; the source of the load-bearing-test, composability, and B↔C-conflict findings).
 - `review/_orientation-{vcite,geopulse}-side.md` — cited orientation briefings (gate definitions + decided state; the corrected-gates yardstick lives here).
+- `review/_orientation-distributed-democracy-cdso.md` — **DD lane** (this round): SPECIFIED-vs-STUB audit of the distributed-democracy decision procedure + CDSO model; confirms method-pluralism-by-decision-type and the staged-opening ladder are NET-NEW/unbuilt; programme-flagged limits (advantage-amplification, placebo-null, DARK-until-threshold, IRB wall).
+- `review/_tradeoff-and-method-literature.md` — **LIT lane** (this round): tiered grounding for the quadrilemma (analogy-not-proof) + Zooko/petnames identity escape + decision-method pluralism (Ostrom/Arrow/Fishkin/PolicyKit); verify-before-publication flags (Roberts, Wikipedia-vandalism, blockchain-trilemma).
 - `prototype/index.html` — runnable, self-contained read-only worked example (open in a browser).
 
 ## Status & spec-safety
@@ -90,3 +94,70 @@ object-vector OV1 + the schema-conformance test suite** (schema-only correction 
 spec value — **no SemVer bump**). Suites green: Python impl **69**, `tools/tests/` **171**, JavaScript **75**.
 No GeoPulse app code was changed; the production build is GeoPulse's, under its worktree + screenshot + WCAG
 gates.
+
+---
+
+## Next session — continue here: CDSO-governed staged opening + per-decision-type method pluralism
+
+*Synthesized 2026-06-01 from two research lanes: `review/_orientation-distributed-democracy-cdso.md` (DD) and `review/_tradeoff-and-method-literature.md` (LIT). Owner-set decision this session. Honesty caps below are load-bearing — do not soften them.*
+
+### 1. Frame (owner decision this session)
+**Option A is now a POSTURE, not a domain bet.** The participatory **validation** layer ships on **informational / non-police content**. **Opening to police content is a SEPARATE, CDSO-controlled, STAGED LADDER** — CDSOs decide *whether to climb at all*, the *pace/sequence*, the *operating-rules once open*, and the *per-CDSO/federated scope*. The distributed-democracy programme is the **governance procedure to ADOPT** for those decisions. **NEW refinement: decision-method is PLURAL by decision TYPE** — DUAs (Data Use Agreements), opening-content, and operating-rules may each use a *different* collective-choice method, and **method-selection-per-type is itself a CDSO choice** (a meta-pluralism). This reframes the write half from "which conjunct to relax" into "A-as-default-posture + a CDSO-governed escalation ladder whose rungs select methods by stakes."
+
+### 2. NET-NEW status — what you are AUTHORING, not wiring up
+**Carry these three honesty flags verbatim into WRITE-LAYER-OPTIONS.md / DESIGN.md §8. Do NOT present any of the below as existing or citable.**
+
+- **(FLAG 1) Method-pluralism-by-decision-type + the staged-opening ladder are NET-NEW design — desired-but-UNBUILT.** DD lane confirms:
+  - The programme's **decision procedure is a literal STUB** on an **unfrozen** basis: the deliberative-democracy discipline card is titled "(STUB)" and completion is BLOCKED on bib import + a collaborator (`discipline_card_deliberative_democracy.md:1`; `00_CHARTER.md:127,148,161,186`); `basis_frozen` **STAYS FALSE** (`SYNTHESIS_gateL.md:25`).
+  - The **shipped CDSO is a single PRESCRIPTIVE design** — a CLT-style tripartite board + community veto, *one* `templates: ['Governance Design']`, no method selector (`StartCdso.tsx:109-111,114,574-576`). It varies **threshold/veto** by decision type (`03-CDSO-Model.md:52-58`), NOT method *family*.
+  - GeoPulse already varies mechanism **by SCALE, not by decision-type** (`FRACTAL_COMMONS_MODEL.md:17`). Generalizing scale→type is in-grain but unwritten.
+  - **Therefore: the decision-type × method-family matrix is a SCAFFOLD to AUTHOR.** Never cite the shipped CDSO or the programme as already providing it (DD lane §3b).
+
+- **(FLAG 2) The "quadrilemma" is OUR construction by analogy — NO formal 4-way impossibility proof exists.** Frame strictly as: *"argued by analogy to established trilemmas — Zooko's triangle; Masnick's impossibility theorem (modeled on Arrow) / Gillespie on moderation-at-scale; Fishkin's deliberative trilemma — and to the CSS privacy↔visibility result; no 4-way theorem is claimed"* (LIT §72).
+
+- **(FLAG 3) The decision-property→method mapping is OUR synthesis, stated by no single source.** Defensible from Ostrom (graduated/nested, principles 3/5/8) + Arrow (no universal aggregation rule) + Fishkin (deliberation↔participation tradeoff) + PolicyKit (multi-method substrate), but **not itself a citable finding** (LIT §71). Present as grounded design synthesis.
+
+### 3. Decision-type × method-family matrix — SCAFFOLD **to author** (NOT existing/citable)
+Rows = decision type; method = candidate family; driver = the decision PROPERTY selecting it. Authored as a generalization of the shipped *threshold*-matrix (`03-CDSO-Model.md:52-58`) using the *method vocabulary* in the STUB bib wishlist (`discipline_card…:18-24`). **Method-selection-per-type is itself a CDSO choice.**
+
+| Decision type | Candidate method family | Driving property |
+|---|---|---|
+| **DUA** (external party uses community data) | **Veto-protective**: high-consensus + community-segment VETO / sociocratic consent (≈ shipped "consent negotiations" cell, `03-CDSO-Model.md:57`) | High stakes + **low reversibility** (shared data can't be unshared); affected community must bind |
+| **Opening content for validation** (the ladder rung; esp. police→) | **Deliberative + delegated**: forum sets rung conditions, delegated execution; per-rung gate | Reversible-ish/pilotable for *informational* content; **police-content rungs inherit DUA-grade irreversibility → escalate to veto-protective** |
+| **Operating rules once open** (moderation, dispute, signal-class) | **Majoritarian board vote / liquid delegation** to a working group; revisable on cadence | Reversible + iterative → fast, low-ceremony, revisit quarterly |
+| **Federation / scope** (join a federation; interop) | **Consent + explicit REVOCABLE opt-in** (already specified: `CDSO_FORMATION_TOOLKIT.md:728-729`) | Sovereignty-sensitive; **exit must remain** → voluntary, never majority-imposed |
+| **Calibration** (discipline/strain/score thresholds) | **Sortition panel or expert-delegated + community RATIFICATION** | Technical + low day-to-day salience → delegate to capable subset, ratify for legitimacy |
+
+### 4. Identity lead — Zooko's triangle + CDSO-LOCAL petnames
+Map the identity corner onto Zooko's triangle (Wilcox-O'Hearn 2001): **operator-blind** ≈ *decentralized*; **usable pseudonyms** ≈ *human-meaningful*; **Sybil-resistant** ≈ *secure* — you cannot maximize all three near-term (LIT §38-42). The **escape is petnames (Stiegler/Miller): drop GLOBAL human-meaningful names, keep CDSO-LOCAL trusted pseudonyms** — per-community identity scoping rather than platform-global identity. This is the literature-grounded resolution of the operator-blind / Sybil / usability tension and dovetails with the per-CDSO ladder (identity scoped to the same unit that governs opening). Cap: Zooko is a conjecture, partly defeasible — strong heuristic, not proven impossibility.
+
+### 5. Quadrilemma as the rung-tradeoff frame (analogy, NOT proof)
+Use the quadrilemma to reason about *what each rung gives up*: for sensitive (policing) content you can get any THREE of **{operator-blind, open, funded-moderated, policing-content-visible}**, not all four near-term. **This is OUR analogy (FLAG 2)** to: **Zooko's triangle** (identity), **Masnick's impossibility theorem** (moderation-at-scale, itself modeled on **Arrow**) + **Gillespie** *Custodians* ch.4, **Fishkin's deliberative trilemma** (equality/participation/deliberation), and the **CSS / "Bugs in our Pockets"** privacy↔visibility leg. Each ladder rung is a point in this space; police-content rungs are where the operator-blind ↔ visibility leg bites hardest (this is the undesigned **B↔C content-readability conflict** from the prior pre-mortem, now located on the ladder).
+
+### 6. Limits the design MUST respect (DD lane — programme's OWN flagged risks)
+1. **Advantage-amplification / Matthew effect** (strongest, most decision-relevant): a uniform participation layer **widens the absolute participation gap** because it lowers the activation threshold uniformly on unequal baselines (`DEVPSYCH.md:99`; B-10 `00_CHARTER.md:46`; SR-2 `SYNTHESIS.md:240-242`). For police content, the validators who show up may be the already-resourced — the wrong skew for contested data.
+2. **Frame-restriction — a participation layer cannot self-validate** (`SYNTHESIS.md:237`, SR-1; triangulated w/ Gate-L SOC FAIL §1d): opening it is not evidence it was right to open. "Democracy works" is a coordinate-restriction artifact unless anti-democratic coordinates are full coordinates.
+3. **Manufactured-signal placebo-null = a BLOCKING gate + live HALT** (`SYNTHESIS.md:184,349`; B-9 `00_CHARTER.md:45`): random/bot micro-acts must NOT yield coordination structure above chance; signal must be **referent-backed, not metric-backed** (no points/streaks as meaning). Guards against astroturfed validation pressure.
+4. **Riggability / outcome-conditioned sampling** = the #1 methods risk (`00_CHARTER.md:116`; `ECON.md:23,37`): kill-switch-as-halt is "near-theatrical"; survivorship sampling manufactures agent-locus.
+5. **DARK-until-threshold governance lock** (the **ladder precedent**): keep the product menu DARK until the board crosses a stated threshold (≥ functional majority of seats) AND ≥1 real CDSO operates and consents to report back (`SYNTHESIS.md:163`, BR-6; D-D `00_CHARTER.md:59`). **No opening — informational OR police — is legitimate before this.** This is the template for every rung gate.
+6. **IRB wall before ANY real-human report-back** (`00_CHARTER.md:126`, Phase-4 gate): method-pluralism is being designed on a substrate that is itself pre-freeze; no real-human participation/report-back precedes IRB.
+
+### 7. Cited literature (tiered anchors — verify-before-publication flags noted)
+- **[T2] "Bugs in our Pockets"** (Abelson et al., *J. Cybersecurity* 2024; arXiv 2110.07450) — operator-blind ↔ policing-visibility leg; peer-reviewed; VERIFIED.
+- **[T2] PolicyKit** (Zhang/Hugh/Bernstein, UIST 2020; arXiv 2008.04236) — one substrate, many decision methods (jury/caucus/reputation); Ostrom-inspired; VERIFIED. (Attribute true module-swap to **Modular Politics** 2021 — listing-only, cap detail at MODERATE.)
+- **[T2] Arrow**, *Social Choice & Individual Values* (1951/63) — no universal aggregation rule → method must vary; VERIFIED (SEP).
+- **[T2] Ostrom**, *Governing the Commons* (1990), principles 3/5/8 — collective-choice + graduated + nested layers; VERIFIED (summary).
+- **[T2] Fishkin** deliberative trilemma — equality/participation/deliberation tradeoff; VERIFIED via secondary (cap MODERATE-HIGH).
+- **[T2] Gillespie**, *Custodians of the Internet* (2018) ch.4 — moderation-at-scale is always a tradeoff; VERIFIED.
+- **[T3] Zooko's Triangle** (Wilcox-O'Hearn 2001) + **petnames** (Stiegler/Miller) — identity trilemma + the local-name escape; VERIFIED (conjecture; cap impossibility at MODERATE).
+- **[T3] Masnick's Impossibility Theorem** (Techdirt 2019) — names "impossibility at scale," modeled on Arrow; VERIFIED; essay not peer-reviewed → cap at MODERATE as a formal claim.
+- **[T3] News Genius harassment** (Dawson 2016; Bailey/Plagiarism Today 2016) — web-annotation (GeoPulse's exact modality) abuse without consent/report-path; VERIFIED; n=1 cautionary anchor.
+- **VERIFY-BEFORE-PUBLICATION (cap MODERATE):** **Roberts** *Behind the Screen* (2019, funded-moderation human cost — NOT fetched); **Wikipedia anonymity-vs-vandalism** (graduated-trust mitigation — NOT fetched); **blockchain trilemma** (Buterin-attributed — no authoritative primary located; **folk-framing only**).
+
+### 8. Surgical NEXT-SESSION POINTER (precise to-dos)
+1. **Integrate this decision-set into `WRITE-LAYER-OPTIONS.md` (+ `DESIGN.md` §8)** — reframe the recommendation around **A-as-posture** (ships on non-police content) **+ the CDSO-controlled ladder** (whether/pace/rules/federated) **+ method-pluralism by decision-type**. The prior A/B/C "relax one conjunct" framing becomes: A is the default posture; B (operator-blind) + C (funded partner) are *rung mechanisms* the ladder may invoke, with the **B↔C content-readability conflict** now living at the police-content rung (§5 above).
+2. **AUTHOR the decision-type × method-family matrix (§3) as real design** — not a found artifact. Generalize the shipped threshold-matrix (`03-CDSO-Model.md:52-58`) to method *families*; make method-selection-per-type an explicit CDSO choice. Keep FLAG 1/3 caps in the prose.
+3. **Design the ladder with three hard gates baked into every rung**: **DARK-until-threshold** (BR-6 board threshold + ≥1 consenting CDSO), **placebo-null BLOCKING gate** (referent-backed signal), and the **IRB wall** before any real-human report-back. Police-content rungs escalate to the DUA-grade veto-protective method.
+4. **Verify the flagged sources** before publication: Roberts, Wikipedia-vandalism, blockchain-trilemma (currently capped MODERATE / folk-framing).
+5. **Preserve VCITE spec-safety**: all participatory data stays **additive under `enrichment.*`** (hash-inert; no FROZEN change; revisions mint new objects). Preserve the **corrected G1–G7** gate yardstick (lives in `WRITE-LAYER-OPTIONS.md` / `review/_orientation-{vcite,geopulse}-side.md`).
+6. **Draw on the two scratch files**: `review/_orientation-distributed-democracy-cdso.md` (DD — stub/prescriptive/unbuilt audit + programme limits + the §3b matrix scaffold) and `review/_tradeoff-and-method-literature.md` (LIT — tiered sources + Zooko/petnames framing + the quadrilemma honesty framing).
