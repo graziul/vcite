@@ -395,3 +395,46 @@ describe('Test-vector interop (spec section 5.3)', () => {
     }
   });
 });
+
+// captured_by "tool" — object-vector OV1 (SPEC §4.1 FROZEN enum: author|tool|model).
+// Regression coverage for the schema enum that previously omitted "tool".
+describe('captured_by "tool" interop (object-vector OV1)', () => {
+  const OV1_HASH =
+    'sha256:d0bc0f2cb03c2db44da3aabc2000807eaa1a36bb770ff1c426209e0fba6f7e92';
+  const OV1_EXACT = 'tool-extracted passage';
+  const OV1_BEFORE = 'The enhance tool extracted ';
+  const OV1_AFTER = ' from the source HTML';
+
+  it('vectors.yaml carries the OV1 captured_by:"tool" vector', () => {
+    const yaml = fs.readFileSync(VECTORS_PATH, 'utf8');
+    assert.ok(
+      yaml.includes('captured_by: "tool"'),
+      'OV1 captured_by:"tool" missing from test-suite/vectors.yaml',
+    );
+    assert.ok(yaml.includes(OV1_HASH), 'OV1 expected hash missing/drifted');
+  });
+
+  it('model accepts captured_by "tool" and round-trips', async () => {
+    const t = await VCiteTarget.create({
+      text_exact: OV1_EXACT,
+      text_before: OV1_BEFORE,
+      text_after: OV1_AFTER,
+    });
+    assert.equal(t.hash, OV1_HASH, 'JS computeHash disagrees with OV1 vector');
+    const c = new VCiteCitation({
+      vcite: '1.0',
+      id: 'vcite-700100a1',
+      source: new VCiteSource({
+        title: 'Enhance Tool Source',
+        url: 'https://example.org/doc',
+      }),
+      target: t,
+      relation: 'quantifies',
+      captured_at: '2026-04-22T00:00:00Z',
+      captured_by: 'tool',
+    });
+    assert.equal(c.captured_by, 'tool');
+    assert.equal(c.toJsonld().captured_by, 'tool');
+    assert.equal(await c.verify(), true);
+  });
+});

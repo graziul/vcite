@@ -54,6 +54,13 @@ FROZEN commitments of 0.1-STABLE.
 - `captured_by` validation in the Python reference impl now accepts
   `"tool"` as required by SPEC §4.1 (was: `{"author", "model"}` only).
   Matching JS validation introduced at the same time.
+- `schema/vcite.schema.json` `captured_by` enum corrected to
+  `["author", "tool", "model"]` to match the FROZEN SPEC §4.1
+  enumeration (was: `["author", "model"]`, which rejected valid
+  tool-generated citations even though both reference impls accepted
+  them). Schema-only correction bringing the schema into line with an
+  already-frozen spec value — **no SemVer bump**. Also fixed the
+  `vcite-captured-by` attribute description in `examples/citation.md`.
 - `tools/renderer.py` `_strip_existing_vcite` regression: the previous
   `<script>[^<]*toggleVcite[^<]*</script>` regex failed on any script
   body containing `<` (comparisons, arrow functions, bundled IIFEs),
@@ -75,6 +82,14 @@ FROZEN commitments of 0.1-STABLE.
 - Python suite: 232 passing (from 60 at session start).
 - JavaScript suite: 73 passing (from 33).
 - SV1–SV4 interop enforced in the JS test suite against Python.
+- JSON Schema conformance suite added (`tests/test_schema_conformance.py`,
+  8 tests) closing the gap that let the schema enum drift from the spec:
+  new `object_vectors` OV1 (`captured_by:"tool"`, the enum regression
+  vector), OV2 (`model`), OV3 (`author`) in `test-suite/vectors.yaml`,
+  each validated against `schema/vcite.schema.json` and the data model.
+  `jsonschema>=4.0` added to Python dev extras; JS suite gains an OV1
+  interop check. Totals after this change: Python impl 69, verification
+  pipeline 171, JavaScript 75 — all green.
 
 ## [0.1-STABLE] - 2026-04-22
 

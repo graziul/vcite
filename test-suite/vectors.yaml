@@ -233,6 +233,76 @@ edge_case_vectors:
     notes: "49 'X' chars + 1 space padding. Empty after context = 50 spaces."
 
 # ═══════════════════════════════════════════════════════
+#  OBJECT VECTORS (full VCITE objects — §4)
+# ═══════════════════════════════════════════════════════
+# Unlike the hash vectors above, these exercise object-level metadata that
+# does NOT enter the hash — notably `captured_by` (SPEC §4.1, FROZEN enum:
+# author | tool | model). Each `object` MUST validate against
+# schema/vcite.schema.json AND round-trip through every conforming
+# implementation. OV1 is the regression vector for the schema enum: a
+# `captured_by: "tool"` object that the schema MUST accept.
+
+object_vectors:
+  - id: OV1
+    category: object-captured-by
+    description: "captured_by 'tool' — citation minted by an automated tool (e.g. tools/enhance.py). Regression vector: MUST validate against schema/vcite.schema.json (the enum previously omitted 'tool')."
+    expected_conformance: 2
+    object:
+      vcite: "1.0"
+      id: "vcite-700100a1"
+      source:
+        title: "Enhance Tool Source"
+        url: "https://example.org/doc"
+        source_type: "web"
+      target:
+        text_exact: "tool-extracted passage"
+        text_before: "The enhance tool extracted "
+        text_after: " from the source HTML"
+        hash: "sha256:d0bc0f2cb03c2db44da3aabc2000807eaa1a36bb770ff1c426209e0fba6f7e92"
+      relation: "quantifies"
+      captured_at: "2026-04-22T00:00:00Z"
+      captured_by: "tool"
+
+  - id: OV2
+    category: object-captured-by
+    description: "captured_by 'model' — citation emitted by an AI model (L1, no context, ai_output source)."
+    expected_conformance: 1
+    object:
+      vcite: "1.0"
+      id: "vcite-700200b2"
+      source:
+        title: "AI Assistant Output"
+        source_type: "ai_output"
+      target:
+        text_exact: "model-cited passage"
+        hash: "sha256:e7803af4bb6515b5f8ae1b694d145aa2f3dcc9337a1674704e2421b2cc5f1fd1"
+      relation: "supports"
+      captured_at: "2026-04-22T00:00:00Z"
+      captured_by: "model"
+
+  - id: OV3
+    category: object-captured-by
+    description: "captured_by 'author' — human-authored L3 citation (archive_url + fragment_url)."
+    expected_conformance: 3
+    object:
+      vcite: "1.0"
+      id: "vcite-700300c3"
+      source:
+        title: "Manuscript"
+        url: "https://example.org/ms"
+        archive_url: "https://web.archive.org/web/2026/https://example.org/ms"
+        source_type: "academic"
+      target:
+        text_exact: "author passage"
+        text_before: "The author quoted "
+        text_after: " in the manuscript"
+        hash: "sha256:c11a398819e351399bc84b3ae6358c717884bee3d99aca6a671968cdb8d69b2e"
+        fragment_url: "https://example.org/ms#:~:text=author%20passage"
+      relation: "supports"
+      captured_at: "2026-04-22T00:00:00Z"
+      captured_by: "author"
+
+# ═══════════════════════════════════════════════════════
 #  INVARIANT TESTS
 # ═══════════════════════════════════════════════════════
 

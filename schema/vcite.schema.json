@@ -32,8 +32,8 @@
     },
     "captured_by": {
       "type": "string",
-      "enum": ["author", "model"],
-      "description": "Whether this citation was created by a human author or an AI model."
+      "enum": ["author", "tool", "model"],
+      "description": "Who or what generated the citation: a human author, an automated tool, or an AI model (SPEC §4.1, FROZEN enumeration)."
     },
     "enrichment": {
       "$ref": "#/$defs/Enrichment"
