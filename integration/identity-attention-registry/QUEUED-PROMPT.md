@@ -24,7 +24,7 @@ These two refinements post-date the original prompt and MUST bind the work:
 
 2. **The "virality = legitimacy" hinge is REJECTED for IDEP (Round 3, 2026-06-02).** The
    absurdity/public-sphere Round-3 deliverable
-   (`~/idep-absurdity-research/round3/FINAL-REPORT.md` §4.2, rec #7) disconfirmed the idea
+   (`~/idep-strategy/absurdity-research/round3/FINAL-REPORT.md` §4.2, rec #7) disconfirmed the idea
    that QF/broad-listening makes virality *become* legitimacy for IDEP — because QF's
    legitimacy collapses without Sybil-resistant uniqueness, which **collides with IDEP's
    foundational "no identity-to-activity map" invariant** (the same G1 collision this prompt
@@ -32,6 +32,15 @@ These two refinements post-date the original prompt and MUST bind the work:
    buys reach, not legitimacy.** The registry must not re-import the hinge; the
    "pseudonymous-but-verifiable validator record" is the open thread this research inherits
    (it was `[HYPOTHESIS-TBD]` in Round 3).
+
+3. **READ-FIRST input — build on the completed Round 3, do not re-derive it.** The
+   absurdity/public-sphere Round-3 deliverable at
+   `~/idep-strategy/absurdity-research/round3/FINAL-REPORT.md` (esp. §4.2 re-anchoring
+   stack, §4.5 calibrated verdict, §5 contestable, rec #7) already establishes the
+   off-ramp-vs-adaptation verdict, the QF-collision, the Community-Notes bridging-architecture
+   finding, and — directly relevant here — names the **"portable validator record
+   (pseudonymous-but-verifiable)"** as the open thread THIS research inherits. Treat that
+   report as a primary input alongside the vcite corpus.
 
 ---
 
