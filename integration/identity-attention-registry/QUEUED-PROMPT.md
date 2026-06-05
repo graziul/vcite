@@ -1,10 +1,12 @@
-# QUEUED — VCITE network-wide identity + attention registry (research)
+# PROMPT OF RECORD — VCITE network-wide identity + attention registry (research)
 
-> **Status: QUEUED. DO NOT EXECUTE until coordination moves to orgit.** This is the
-> designated **first action** of the orgit coordination hub (owner decision A, 2026-06-02).
-> Owner-provided prompt, captured verbatim below (GeoPulse session
-> "culturaly responsive dem gov framework", 2026-06-02). Tracked as orgit task
-> `idep-vcite-identity-attention-registry` (thread `idep`).
+> **Status: COMPLETED 2026-06-02 (executed same day, ~16:38–17:23). Corpus independently
+> audit-reconfirmed 2026-06-05 — DO NOT RE-EXECUTE.** Deliverable: `REGISTRY-OPTIONS.md`
+> (synthesis) + `research/R0–R5` + `review/pre-mortem.md`. This file is retained as the
+> verbatim prompt of record. It was originally queued as the designated **first action** of
+> the orgit coordination hub (owner decision A, 2026-06-02). Owner-provided prompt, captured
+> verbatim below (GeoPulse session "culturaly responsive dem gov framework", 2026-06-02).
+> Tracked as orgit task `idep-vcite-identity-attention-registry` (thread `idep`).
 
 ---
 
