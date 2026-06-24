@@ -290,8 +290,7 @@ the design honest given the substrate is itself pre-freeze.
   > "**No real-human participation or report-back on any rung precedes IRB** (programme Phase-4 gate, `00_CHARTER.md:126`)."
 - **ORIENT:89** (quoting programme `00_CHARTER.md:126` — upstream primary):
   > "IRB is a HARD wall before any real-human participation/report-back (`00_CHARTER.md:126`, Phase-4 gate)."
-- **DESIGN:224** — same gate in the DESIGN ladder:
-  > "**No real-human participation or report-back on any rung precedes IRB** (programme Phase-4 gate, `00_CHARTER.md:126`)."
+- **(corrected 2026-06-24)** a prior `DESIGN:224` bullet here mis-cited the wall text (DESIGN.md:224 is a §6 table header, not the IRB-wall sentence); the verbatim gate text is canonical at `WLO:224` / `ORIENT:89` above, so the gate remains doubly-sourced. False pointer removed on independent source re-verification.
 
 **Upstream primary location:** `distributed-democracy-programme/00_CHARTER.md:126` (Phase-4 gate). Quoted in ORIENT:89 / WLO:224.
 

@@ -206,8 +206,8 @@ cross-CDSO continuity via a discovery index, federated discovery; **composes nat
 
 **Honest probability / edge cases — the strongest single kill in the review (pre-mortem FED-1 LANDS).** "Many
 community-run registrars/relays, economically hardened so no single party is the mandatory payer" is **magical
-thinking against the catalog's #1 failure**: web-verified, **~99.99% of Bluesky/AT-Proto users sit on Bluesky
-PBC infrastructure** (Bluesky blog, 2025; independent assessment, Jan 2026, T3) and **~95% of Nostr relays
+thinking against the catalog's #1 failure**: web-verified, **~99.4% of Bluesky/AT-Proto users sit on Bluesky
+PBC infrastructure** (99.39%, Jan 2026 measurement; ACM CoNEXT 2024, T4) and **~95% of Nostr relays
 cannot cover their costs** (T2 — MODERATE on the exact number, HIGH on the direction). Economic recentralization
 is the most-empirically-confirmed failure in the entire catalog, from both ends of the design space. **The
 synthesis reconciles the one genuine internal disagreement** (R1's "FEDERATED-hardened" vs R2's "topology, not a
@@ -446,9 +446,10 @@ architecture work is **design-ahead-of-gate** and must be labeled as such.
 
 **Independent web-verification by the orchestrator (not the research team) — all load-bearing external facts
 CONFIRMED**, with minor precisions logged: **23andMe** (Ch.11 Mar 2025; TTAM $305M; >15M profiles; **27 states +
-DC**, not "28 AGs"; court approved as structured; board promises non-binding); **Bluesky/AT-Proto** (**99.99%**
-on Bluesky PBC infra — *stronger* than the "~99%" stated; did:plc still PBC-operated, Swiss spin-out only
-*planned*); **Verizon UIDH** (FCC consent decree Mar 7 2016, $1.35M, opt-in required, respawn behavior
+DC**, not "28 AGs"; court approved as structured; board promises non-binding); **Bluesky/AT-Proto** (**~99.4%**
+(99.39%, Jan 2026 measurement, ACM CoNEXT 2024, T4) on Bluesky PBC infra — consistent with the "~99%" body
+figure; a draft "99.99%" in §4B has been **corrected to ~99.4% on independent 2026-06-24 re-validation**;
+did:plc still PBC-operated, Swiss spin-out only *planned*); **Verizon UIDH** (FCC consent decree Mar 7 2016, $1.35M, opt-in required, respawn behavior
 confirmed); **ORCID** (14,727,479 live accounts / 1,258 members, Aug 2022; membership-funded; **FY2024 revenue
 ~$6.8M** so the "$5.7M" FY2023 figure is one year stale — model unchanged); **W3C DID Core pairwise DIDs**
 (confirmed verbatim, *including* the correlation caveat). The pre-mortem independently verified 13 load-bearing
